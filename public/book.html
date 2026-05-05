@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Details | Swasat Note</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <style>
+        .book-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            margin-top: 120px;
+        }
+        .book-detail-image {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .pdf-viewer-container {
+            margin-top: 4rem;
+            background: #1a1a1e;
+            border-radius: 20px;
+            padding: 2rem;
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #pdf-render-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+        canvas {
+            max-width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 8px;
+        }
+        .locked-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(transparent, #0a0a0c 80%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 5rem;
+            z-index: 10;
+        }
+        .pay-cta {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 24px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            max-width: 400px;
+        }
+        @media (max-width: 768px) {
+            .book-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="brand">SWASAT NOTE</a>
+            <div id="auth-links" class="nav-links"></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="book-details" class="book-detail-grid">
+            <!-- Details loaded here -->
+        </div>
+
+        <div class="pdf-viewer-container">
+            <h3 style="margin-bottom: 2rem; text-align: center;">Read Book</h3>
+            <div id="pdf-viewer">
+                <!-- PDF pages or Image Preview rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Swasat Note. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/book-view.js"></script>
+</body>
+</html>

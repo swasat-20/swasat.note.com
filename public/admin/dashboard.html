@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Swasat Note</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .admin-container {
+            padding-top: 120px;
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+        .data-table th, .data-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .data-table th {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        .edit-btn { background: rgba(99, 102, 241, 0.1); color: var(--accent-color); }
+        .delete-btn { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="brand">SWASAT NOTE <span style="font-size: 0.7rem; color: var(--text-secondary);">ADMIN</span></a>
+            <div class="nav-links">
+                <a href="/admin/dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="/" class="nav-link">Main Site</a>
+                <button id="logout-btn" class="nav-link">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container admin-container">
+        <div class="admin-header">
+            <h2>Books Management</h2>
+            <a href="/admin/manage-book.html" class="btn-primary">Add New Book</a>
+        </div>
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Author</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="books-table-body">
+                <!-- Data loaded here -->
+            </tbody>
+        </table>
+
+        <div class="admin-header" style="margin-top: 4rem;">
+            <h2>Users Management</h2>
+        </div>
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Subscription</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody id="users-table-body">
+                <!-- Data loaded here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
